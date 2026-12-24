@@ -2,8 +2,16 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from collections import Counter
 
-# read_text() — 全体読み込み
+# read_text() — 全体読み込み　!= 原子的
 # open() + loop - 一行ずつ読み込み
+
+# 一度読み込みが終わったあとは、read_textの方がデータの一貫性は良い
+# 一方メモリ安全性ではopen()の方がよい
+
+# なので。。
+# 設定ファイル・小さいJSONなどはread_textでも
+# 大容量CSVやログはopen()
+# 長時間処理になるバッチではスナップショットを別途確保し処理
 
 def count_log_levels(
     input_path: str
